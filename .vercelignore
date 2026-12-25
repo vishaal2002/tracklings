@@ -1,0 +1,12 @@
+# The website doesn't need these, and together they are nearly 2 GB.
+/android
+/ios
+/dist
+/.expo
+/.github
+/.voltra
+/film/orchestra
+/film/*.mp4
+/film/*.wav
+node_modules
+.env*

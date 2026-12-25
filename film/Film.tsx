@@ -20,22 +20,22 @@ const START = 1.2, LENGTH = 43.2;
 const CUTS = [START, 13, 24, 34];
 
 type Cue = [at: number, p: number, status?: Status];
-/** A finger stroke. `x` and `y` are measured from the middle of the character, or of the card, in the card's own size. */
+/** A finger stroke. `x` and `y` are in the card's own size, from the middle of the character, or from the middle of the card's left edge. */
 type Stroke = { from: number; to: number; on?: 'character' | 'card'; path: [at: number, x: number, y: number][] };
-/** Where the camera is. A `zoom` of 1 shows the whole card. `follow` is how closely it stays on the character, and `aim` is where it looks otherwise. */
-type Key = [at: number, zoom: number, follow: number, aim?: number];
+/** How close the camera is. At 1 the card is as big as it can be with all of it in the frame, so nothing goes past 1. */
+type Key = [at: number, zoom: number];
 type Shot = { kit: KitId; from: number; to: number; cues: Cue[]; cam: Key[]; fingers?: Stroke[]; /** How this room replaces the last one. */ wipe: 'none' | 'iris' | 'rise' | 'swipe' };
 
 const SHOTS: Shot[] = [
-  { kit: 'food', from: 4, to: 10, wipe: 'none', cues: [[0, 0], [5, 0.25], [6, 0.5], [7, 0.75], [8, 1]], cam: [[4, 2.5, 1], [4.9, 2.4, 1], [6, 1.75, 1], [7.5, 1.75, 1], [8.1, 2.1, 1], [8.7, 2.1, 1], [9.4, 1, 1]] },
-  { kit: 'match', from: 10, to: 13, wipe: 'iris', cues: [[0, 0.7]], cam: [[10, 2.2, 1], [10.6, 1.36, 0, 36], [11.5, 1.36, 0, 36], [12.9, 1.44, 0, 20]],
-    fingers: [{ from: 10.7, to: 11.52, path: [[10.7, 0, 0], [10.92, 0, 0], [11.2, -70, -46], [11.34, -86, -34], [11.52, 34, -74]] }] },
-  { kit: 'water', from: 13, to: 15.5, wipe: 'rise', cues: [[0, 0.3]], cam: [[13, 1.7, 1], [13.45, 1, 1], [15.5, 1.03, 1]],
-    fingers: [{ on: 'card', from: 13.5, to: 13.58, path: [[13.5, -190, -82]] }, { on: 'card', from: 15, to: 15.08, path: [[15, -188, -80]] }] },
-  { kit: 'focus', from: 15.5, to: 18, wipe: 'iris', cues: [[0, 0.35]], cam: [[15.5, 1.7, 1], [15.85, 1.85, 1], [16.8, 1.85, 1], [17.9, 2.3, 1]],
+  { kit: 'food', from: 4, to: 10, wipe: 'none', cues: [[0, 0], [5, 0.25], [6, 0.5], [7, 0.75], [8, 1]], cam: [[4, 0.88], [7.9, 0.95], [8.4, 1], [9.9, 0.97]] },
+  { kit: 'match', from: 10, to: 13, wipe: 'iris', cues: [[0, 0.7]], cam: [[10, 0.9], [10.6, 0.96], [12.9, 1]],
+    fingers: [{ from: 10.7, to: 11.52, path: [[10.7, 0, 0], [10.92, 0, 0], [11.2, -62, -30], [11.34, -68, -24], [11.52, -30, -26]] }] },
+  { kit: 'water', from: 13, to: 15.5, wipe: 'rise', cues: [[0, 0.3]], cam: [[13, 0.9], [13.45, 0.96], [15.5, 1]],
+    fingers: [{ on: 'card', from: 13.5, to: 13.58, path: [[13.5, 50, -82]] }, { on: 'card', from: 15, to: 15.08, path: [[15, 52, -80]] }] },
+  { kit: 'focus', from: 15.5, to: 18, wipe: 'iris', cues: [[0, 0.35]], cam: [[15.5, 0.9], [15.85, 0.96], [16.8, 0.96], [17.9, 1]],
     // The camera holds still while the flame is held, or the finger would slide off it.
     fingers: [{ from: 15.9, to: 16.8, path: [[15.9, 0, -56]] }] },
-  { kit: 'flight', from: 18, to: 24, wipe: 'swipe', cues: [[0, 0.5], [20, 0.5, 'late'], [22, 0.5, 'cancelled']], cam: [[18, 1.6, 1], [19.4, 1.6, 1], [19.95, 1, 1], [21.9, 1.04, 1], [23.9, 2.3, 1]],
+  { kit: 'flight', from: 18, to: 24, wipe: 'swipe', cues: [[0, 0.5], [20, 0.5, 'late'], [22, 0.5, 'cancelled']], cam: [[18, 0.94], [19.4, 0.97], [19.95, 0.92], [21.9, 0.94], [23.9, 1]],
     fingers: [{ from: 18.5, to: 18.58, path: [[18.5, 0, 0]] }] },
 ];
 
@@ -56,8 +56,10 @@ const LINES: [from: number, to: number, text: string][] = [
 ];
 /** One beat each, with the whole band playing. */
 const ROLL: [KitId, string][] = [['parcel', 'Parcels'], ['ride', 'Rides'], ['medicine', 'Pills'], ['parking', 'Parking'], ['workout', 'Workouts'], ['transit', 'Buses'], ['cooking', 'Dinner'], ['transfer', 'Money']];
-const ROLLING = [24, 28] as const, WALL = [28, 34] as const, PHONE = [34, 38] as const, END = 38, NAME = 40;
+const ROLLING = [24, 28] as const, WALL = [28, 34] as const, /** When the next room has covered the wall. */ COVERED = 34.45, PHONE = [34, 38] as const, END = 38, NAME = 40;
 const REPAINTS: [number, string | null][] = [[0, null], [30, '#0A5CFF'], [31, '#FF4B33'], [32, '#FFCB2E'], [33, null]];
+/** The world is drawn this much past the frame on every side, so a shake never shows its edge. */
+const BLEED = 12;
 const DARK = '#08090B', PALE = '#F6F7F9';
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
@@ -86,31 +88,26 @@ const inkAt = (t: number) => {
   return on ? (on.kit === 'flight' && t >= 22 ? '#29272E' : FIELDS[on.kit].ink) : PALE;
 };
 
-/** What each camera did last, so it can glide after a character that jumps. */
-const cams = new Map<KitId, { k: number; turn: number; x: number; t: number }>();
+/** How big each card is drawn, so the finger's strokes can match. */
+const sizes = new Map<KitId, number>();
 
 function shoot(s: Shot, t: number, W: number, H: number) {
   const room = $(`room-${s.kit}`), card = $(`shot-${s.kit}`);
   if (!room || !card) return;
-  const wide = W > H, tall = card.offsetHeight || 250, i = s.cam.findLastIndex(([at]) => at <= t), a = s.cam[Math.max(0, i)]!, b = s.cam[i + 1] ?? a;
-  const m = a === b ? 0 : inOut(during(t, a[0], b[0])), zoom = a[1] + (b[1] - a[1]) * m, follow = a[2] + (b[2] - a[2]) * m, aim = (a[3] ?? 0) + ((b[3] ?? 0) - (a[3] ?? 0)) * m;
-  const enter = s.wipe === 'none' ? 1 : out(during(t, s.from, s.from + 0.5)), near = clamp((zoom - 1) / 0.6);
-  const k = zoom * (wide ? 1.32 : 1.02) * (1.14 - 0.14 * enter), was = cams.get(s.kit);
-  // Find the character inside the card, by undoing the camera's last move.
-  let x = 0;
-  const who = card.querySelector('[data-testid="tracklings-character"]')?.getBoundingClientRect(), c = card.getBoundingClientRect();
-  if (who && was) x = ((who.x + who.width / 2 - c.x - c.width / 2) * Math.cos(-was.turn) - (who.y + who.height / 2 - c.y - c.height / 2) * Math.sin(-was.turn)) / was.k;
-  const glide = was && t > was.t ? was.x + (x - was.x) * (1 - Math.exp((was.t - t) * 6)) : was && t === was.t ? was.x : x;
-  // The first card comes up to meet the bowl, which is still in the air.
-  const rise = s.wipe === 'none' ? (1 - out(during(t, s.from - 0.5, s.from))) * H * 0.75 : 0;
-  if (s.wipe === 'none' && t < s.from + 0.6) { const el = card.querySelector<HTMLElement>('[data-testid="tracklings-character"]'); if (el) el.style.opacity = t < s.from ? '0' : '1'; }
-  // It never shows past the end of the card.
-  const edge = Math.max(0, 240 - W / 2 / k), seen = Math.max(-edge, Math.min(edge, glide));
-  const turn = (1 - enter) * -0.09 + Math.sin((t - s.from) * 0.9) * 0.006 * (1 - near);
-  cams.set(s.kit, { k, turn, x: glide, t });
-  // Close up, the card hangs just under the words and runs off the other three sides.
-  const top = wide ? 128 : 206, middle = (wide ? 320 : 424) - tall * k / 2, y = Math.max(middle, middle + (top - middle) * near);
-  card.style.transform = `translate(${W / 2 - 240 - (seen * follow + aim) * k}px, ${y + tall * (k - 1) / 2 + rise}px) rotate(${turn}rad) scale(${k})`;
+  const wide = W > H, w0 = card.offsetWidth, h0 = card.offsetHeight || 250, i = s.cam.findLastIndex(([at]) => at <= t), a = s.cam[Math.max(0, i)]!, b = s.cam[i + 1] ?? a;
+  const zoom = a[1] + (b[1] - a[1]) * (a === b ? 0 : inOut(during(t, a[0], b[0])));
+  // The whole card, always, between the words and the bottom.
+  const top = wide ? 112 : 204, foot = 26, fit = Math.min((W - 40) / w0, (H - top - foot) / h0);
+  // The first card grows behind the bowl, which is still in the air.
+  const opens = s.wipe === 'none', enter = opens ? during(t, s.from - 0.42, s.from) : during(t, s.from, s.from + 0.5);
+  // Each new status gives it a nudge.
+  const nudge = s.cues.reduce((sum, [at]) => sum + (at > s.from && t >= at ? Math.sin((t - at) * 15) * Math.exp((at - t) * 6) : 0), 0);
+  const k = fit * zoom * (opens ? 0.4 + 0.6 * out(enter) : 0.86 + 0.14 * out(enter)) * (1 - 0.022 * Math.abs(nudge));
+  const turn = (1 - out(enter)) * (opens ? 0.12 : -0.05) + Math.sin((t - s.from) * 0.9) * 0.005 + nudge * 0.008;
+  sizes.set(s.kit, k);
+  if (opens && t < s.from + 0.6) { const el = card.querySelector<HTMLElement>('[data-testid="tracklings-character"]'); if (el) el.style.opacity = t < s.from ? '0' : '1'; }
+  card.style.opacity = opens ? String(clamp(enter * 5)) : '1';
+  card.style.transform = `translate(${BLEED + (W - w0) / 2}px, ${BLEED + (top + H - foot - h0) / 2}px) rotate(${turn}rad) scale(${k})`;
   card.style.boxShadow = `0 ${26 / k}px ${60 / k}px ${-14 / k}px ${FIELDS[s.kit].face ? 'rgb(0 0 0 / 0.55)' : `${FIELDS[s.kit].ink}66`}`;
 
   room.style.visibility = t >= (s.wipe === 'none' ? s.from - 0.5 : s.from) && t < s.to + 0.6 ? 'visible' : 'hidden';
@@ -158,7 +155,7 @@ function draw(t: number) {
   // It lands, then hops into its own card.
   const hero = $('hero'), seat = $('room-food')?.querySelector('[data-testid="tracklings-character"]')?.getBoundingClientRect(), home = hero?.parentElement?.getBoundingClientRect();
   const hop = seat && home ? during(t, 3.5, 4) : 0, go = inOut(hop), size = seat && hop ? 1 + (seat.width / 270 - 1) * go : 1;
-  const dx = seat && hop ? (seat.x + seat.width / 2 - W / 2) * go : 0, dy = seat && hop && hero ? (seat.y + seat.height / 2 - (hero.offsetTop + hero.offsetHeight / 2)) * go - Math.sin(hop * Math.PI) * 120 : 0;
+  const dx = seat && hop ? (seat.x + seat.width / 2 - W / 2) * go : 0, dy = seat && hop && hero ? (seat.y + seat.height / 2 - (hero.offsetTop - BLEED + hero.offsetHeight * (0.92 - 0.42 * size))) * go - Math.sin(hop * Math.PI) * 120 : 0;
   const crouch = Math.sin(during(t, 3.36, 3.54) * Math.PI) * 0.16;
   place('hero', `translate(${dx}px, ${dy + (hit < 0 ? -760 * (1 - fall * fall) : 0)}px) rotate(${Math.sin(hop * Math.PI) * -14}deg) scale(${(1 - squash * 0.8 + crouch) * size}, ${(1 + squash - crouch) * size})`, t > 2.4 && t < 4 ? 1 : 0);
   const flight = $('room-flight'); if (flight) flight.style.background = mix(roomOf('flight'), GREY, during(t, 22, 22.4));
@@ -173,8 +170,23 @@ function draw(t: number) {
     place(`word-${kit}`, `translateY(${(1 - out(during(s, -0.05, 0.18))) * 90}px)`);
   });
 
-  const w = during(t, ...WALL), beat = REPAINTS.reduce((a, [at]) => a + (at && t >= at ? Math.exp(-(t - at) * 7) : 0), Math.exp(-Math.max(0, t - 28) * 7)), reveal = out(during(t, 28, 29.7));
-  place('wall', `translate3d(${70 - w * 140}px, ${260 - w * (wide ? 560 : 760)}px, ${-120 - reveal * 760 + w * 260 + beat * 70}px) rotateX(${reveal * 48 - w * 10}deg) rotateZ(${reveal * -26 + w * 16}deg)`, t >= WALL[0] && t < WALL[1] ? 1 : 0);
+  // The whole deck at once, then every card is dealt to its own place. All 21 stay in the frame.
+  const wall = $('wall'), beat = REPAINTS.reduce((sum, [at]) => sum + (at && t >= at ? Math.exp((at - t) * 7) : 0), t >= WALL[0] ? Math.exp((WALL[0] - t) * 7) : 0);
+  if (wall) {
+    const top = wide ? 104 : 142, foot = 30, w0 = wall.offsetWidth, h0 = wall.offsetHeight, k = Math.min((W - 44) / w0, (H - top - foot) / h0) * (0.95 + 0.05 * during(t, ...WALL));
+    wall.style.visibility = t >= WALL[0] && t < COVERED ? 'visible' : 'hidden';
+    wall.style.transform = `translate(${BLEED + (W - w0) / 2}px, ${BLEED + (top + H - foot - h0) / 2}px) rotate(${Math.sin((t - 31) * 0.7) * 0.012}rad) scale(${k})`;
+    KITS.forEach(([kit], i) => {
+      const el = $(`tile-${kit}`); if (!el) return;
+      const from = 28.3 + (KITS.length - 1 - i) * 0.052, go = inOut(during(t, from, from + 0.46)), held = 1 - go, big = (wide ? 460 : 400) / (el.offsetWidth * k);
+      const paint = REPAINTS.reduce((sum, [at]) => { const s = t - at - i * 0.022; return sum + (at && s > 0 ? Math.exp(-s * 9) : 0); }, 0);
+      const pop = over(during(t, WALL[0] - 0.05, WALL[0] + 0.25));
+      el.style.transform = `translate(${(w0 / 2 - el.offsetLeft - el.offsetWidth / 2) * held}px, ${(h0 / 2 - el.offsetTop - el.offsetHeight / 2) * held}px) rotate(${(chance(i + 3) - 0.5) * 0.2 * held + Math.sin(go * Math.PI) * 0.25 * (i % 2 ? 1 : -1)}rad) scale(${(1 + (big * pop - 1) * held) * (1 + paint * 0.07)})`;
+      el.style.zIndex = String(go > 0 && go < 1 ? 50 : i);
+      // In the deck only the top few cast a shadow, or 21 of them add up to black.
+      el.style.boxShadow = `0 16px 50px -10px rgb(0 0 0 / ${i > KITS.length - 3 ? 0.4 : 0.4 * go})`;
+    });
+  }
 
   const p = out(during(t, 34, 34.7)), gone = inOut(during(t, 37.6, 38));
   const taxi = $('taxi'); if (taxi) { taxi.style.visibility = t >= PHONE[0] && t < END + 0.5 ? 'visible' : 'hidden'; const shut = inOut(during(t, 37.75, 38.15)); taxi.style.clipPath = shut ? `circle(${(1 - shut) * Math.hypot(W, H) * 0.6}px at 50% 55%)` : `polygon(0 ${100 - out(during(t, 34, 34.4)) * 100}%, 100% ${100 - out(during(t, 34, 34.4)) * 118}%, 100% 100%, 0 100%)`; }
@@ -199,9 +211,9 @@ function draw(t: number) {
   });
 
   // In the dark, the light takes the colour of whoever is on.
-  const tint = t < 3 ? '#8a8d96' : t < WALL[1] ? last(REPAINTS, t)[1] ?? '#87A5FF' : '#FFCB2E';
-  const night = $('night'); if (night) night.style.background = t >= WALL[0] && t < WALL[1] ? mix(DARK, tint, 0.3) : DARK;
-  const glow = $('glow'); if (glow) { glow.style.background = tint; glow.style.opacity = String(t < 3 ? 0.13 * during(t, 0, 1) + 0.1 * during(t, 2, 3) : t < WALL[1] ? 0.7 + beat * 0.3 : 0.34 * during(t, 38, 39.9) + 0.6 * Math.max(0, 1 - Math.abs(t - NAME) * 0.8) * (t > NAME ? 1 : 0) + 0.12); }
+  const tint = t < 3 ? '#8a8d96' : t < COVERED ? last(REPAINTS, t)[1] ?? '#87A5FF' : '#FFCB2E';
+  const night = $('night'); if (night) night.style.background = t >= WALL[0] && t < COVERED ? mix(DARK, tint, 0.3) : DARK;
+  const glow = $('glow'); if (glow) { glow.style.background = tint; glow.style.opacity = String(t < 3 ? 0.13 * during(t, 0, 1) + 0.1 * during(t, 2, 3) : t < COVERED ? 0.7 + beat * 0.3 : 0.34 * during(t, 38, 39.9) + 0.6 * Math.max(0, 1 - Math.abs(t - NAME) * 0.8) * (t > NAME ? 1 : 0) + 0.12); }
   scraps(t, W, H);
   // The big hits are felt.
   const shake = ring(t - 3, 58, 9) * (t < 4 ? 9 : 0) + ring(t - 24, 58, 9) * (t < 25 ? 6 : 0) + ring(t - NAME, 58, 9) * (t < 41 ? 7 : 0);
@@ -219,11 +231,11 @@ function finger(t: number): { x: number; y: number; down: boolean; near: number 
   if (!o || t < f.from) {
     const card = $(`shot-${shot.kit}`), r = (f.on === 'card' ? card : card?.querySelector('[data-testid="tracklings-character"]'))?.getBoundingClientRect();
     if (!r) return null;
-    o = [r.x + r.width / 2, r.y + r.height / 2]; homes.set(key, o);
+    o = [f.on === 'card' ? r.x : r.x + r.width / 2, r.y + r.height / 2]; homes.set(key, o);
   }
   const k = Math.max(0, f.path.findLastIndex(([at]) => at <= t)), a = f.path[k]!, b = f.path[k + 1] ?? a;
   const m = b === a ? 0 : during(t, a[0], b[0]), e = m * m * (3 - 2 * m);
-  const k0 = cams.get(shot.kit)?.k ?? 1;
+  const k0 = sizes.get(shot.kit) ?? 1;
   return { x: o[0] + (a[1] + (b[1] - a[1]) * e) * k0, y: o[1] + (a[2] + (b[2] - a[2]) * e) * k0, down: t >= f.from && t <= f.to, near: Math.min(during(t, f.from - 0.34, f.from), 1 - during(t, f.to, f.to + 0.3)) };
 }
 const homes = new Map<string, [number, number]>();
@@ -240,7 +252,7 @@ function Card({ kit, cues, t }: { kit: KitId; cues: Cue[]; t: number }) {
 }
 const Tile = memo(function Tile({ kit, i, t }: { kit: KitId; i: number; t: number }) {
   const [, color] = last(REPAINTS, t - i * 0.022);
-  return <div className="tile"><TracklingsCard kit={kit} state={sample(kit, t > 28.8 + i * 0.03 ? 0.72 : 0.3) as never} colors={color ? { field: color } : undefined} /></div>;
+  return <div id={`tile-${kit}`} className="tile"><TracklingsCard kit={kit} state={sample(kit, t > 28.8 + i * 0.03 ? 0.72 : 0.3) as never} colors={color ? { field: color } : undefined} /></div>;
 }, (a, b) => a.t === b.t || (last(REPAINTS, a.t - a.i * 0.022) === last(REPAINTS, b.t - b.i * 0.022) && a.t > 28.8 + a.i * 0.03 === b.t > 28.8 + b.i * 0.03));
 
 declare global { interface Window { film?: { length: number; cuts: number[]; draw: (t: number) => void; finger: typeof finger; clip: (t: number) => number } } }
@@ -278,7 +290,7 @@ export default function Film() {
             <div id="hero"><Character kit="food" mood={t < 3 ? 'alert' : t < 3.3 ? 'worried' : 'happy'} size={270} /></div>
           </div> : null}
           {SHOTS.map((s) => (t >= s.from - 0.7 && t < s.to + 0.7 ? <div key={s.kit} id={`room-${s.kit}`} className="room" style={{ background: roomOf(s.kit), visibility: 'hidden' }}><div id={`shot-${s.kit}`} className="shot"><Card kit={s.kit} cues={s.cues} t={t} /></div></div> : null))}
-          {t >= WALL[0] - 1.2 && t < WALL[1] + 0.1 ? <div className="deep"><div id="wall" style={{ opacity: 0 }}>{KITS.map(([kit], i) => <Tile key={kit} kit={kit} i={i} t={t} />)}</div></div> : null}
+          {t >= WALL[0] - 1.2 && t < COVERED + 0.1 ? <div className="deep"><div id="wall" style={{ visibility: 'hidden' }}>{KITS.map(([kit], i) => <Tile key={kit} kit={kit} i={i} t={t} />)}</div></div> : null}
           {t >= ROLLING[0] - 0.8 && t < ROLLING[1] + 0.1 ? ROLL.map(([kit, word]) => <div key={kit} id={`roll-${kit}`} className="room roll" style={{ background: FIELDS[kit].field, color: FIELDS[kit].ink, visibility: 'hidden' }}><div id={`face-${kit}`}><Character kit={kit} mood="happy" size={330} /></div><b id={`word-${kit}`}>{word}</b></div>) : null}
           {t >= END - 0.8 ? <div className="stage"><div className="cast">{KITS.map(([kit]) => <div key={kit} id={`end-${kit}`} style={{ opacity: 0 }}><Character kit={kit} mood={mood} size={74} blinks /></div>)}</div></div> : null}
           {t >= PHONE[0] - 1 && t < END + 0.6 ? <div id="taxi" className="room hand" style={{ background: FIELDS.ride.field, visibility: 'hidden' }}><div id="phone" style={{ opacity: 0 }}><video id="clip" src="/android.mp4" muted playsInline preload="auto" /></div></div> : null}

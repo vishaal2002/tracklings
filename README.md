@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href=".github/media/film.mp4"><img src=".github/media/film.webp" width="860" alt="A bowl of noodles falls on a progress bar and snaps it. The screen fills with colour, a ball is thrown, characters flash past one a beat, and a wall of 21 cards changes colour."></a>
+<a href=".github/media/film.mp4"><img src=".github/media/film.webp" width="860" alt="A bowl of noodles falls on a progress bar and snaps it. The screen fills with colour, a ball is thrown, characters flash past one a beat, and a deck of 21 cards is dealt out and changes colour."></a>
 
 # Tracklings
 
@@ -13,7 +13,7 @@ Food orders, rides, flights, parking, workouts, water. Pass the state, and the s
 [![MIT licence](https://img.shields.io/badge/licence-MIT-17181C?style=for-the-badge)](LICENSE)
 [![Expo SDK 58](https://img.shields.io/badge/Expo_SDK-58-17181C?style=for-the-badge&logo=expo&logoColor=white)](#get-started)
 
-[Get started](#get-started) · [All 21 kits](#the-kits) · [Make it yours](#make-it-yours) · [Widgets](#outside-the-app) · [Watch the film with sound](.github/media/film.mp4)
+[**Try them live**](https://tracklings-kit.vercel.app) · [Get started](#get-started) · [All 21 kits](#the-kits) · [Make it yours](#make-it-yours) · [Widgets](#outside-the-app) · [Watch the film with sound](.github/media/film.mp4)
 
 </div>
 

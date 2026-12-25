@@ -10,7 +10,7 @@
 .room { overflow: hidden; }
 /* A soft light from above, so a flat colour still reads as a room. */
 .room::before, #flood::before { content: ''; position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 0, rgb(255 255 255 / 0.28), transparent 70%); }
-.shot { position: absolute; left: 0; top: 0; width: 480px; border-radius: 34px; }
+.shot { position: absolute; left: 0; top: 0; width: 380px; border-radius: 34px; }
 #bar { position: relative; width: 380px; height: 16px; margin-top: 210px; }
 #barA, #barB { position: absolute; top: 0; height: 16px; background: #3a3d45; overflow: hidden; }
 #barA { left: 0; width: 50%; border-radius: 8px 0 0 8px; }
@@ -19,9 +19,8 @@
 #hero { transform-origin: 50% 92%; }
 .roll { display: grid; place-items: center; align-content: center; gap: 26px; font-size: 122px; line-height: 1; letter-spacing: -0.06em; }
 .roll b { font-weight: 700; }
-.deep { perspective: 900px; display: grid; place-items: center; mask-image: linear-gradient(transparent 14%, #000 40%, #000 86%, transparent); }
-#wall { display: grid; grid-template-columns: repeat(3, 480px); gap: 28px; margin-block: -1100px; }
-.tile { width: 480px; }
+#wall { position: absolute; left: 0; top: 0; display: grid; grid-template-columns: repeat(3, 480px); gap: 28px; }
+.tile { position: relative; border-radius: 34px; }
 .hand { display: grid; place-items: center; padding-top: 214px; }
 #phone { width: 440px; padding: 9px; border-radius: 42px; background: #17181c; box-shadow: 0 0 0 1.5px #3b3e46, 0 50px 90px -20px rgb(53 38 0 / 0.75); }
 #phone video { display: block; width: 100%; border-radius: 33px; }
@@ -58,5 +57,6 @@
   .hand { padding-top: 112px; }
   #phone { width: 384px; border-radius: 36px; }
   #phone video { border-radius: 27px; }
-  #wall { grid-template-columns: repeat(4, 480px); }
+  .shot { width: 480px; }
+  #wall { grid-template-columns: repeat(7, 380px); }
 }

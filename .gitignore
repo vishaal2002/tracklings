@@ -47,3 +47,5 @@ yarn-error.*
 /film/*.mp4
 /film/*.wav
 /film/orchestra/
+.vercel
+.env*

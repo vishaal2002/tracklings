@@ -253,10 +253,12 @@ const blip = (at, from, to, long, vol, pan = 0) => { let p = 0; add(fx, at, long
 const boom = (at, vol) => { let p = 0; add(fx, at, 1.3, vol, 0, 0.12, (s) => { p += (36 + 70 * Math.exp(-s * 16)) / R; return Math.tanh(1.5 * Math.sin(TAU * p)) * Math.exp(-s * 3.4) * Math.min(1, s * 400); }); };
 whoosh(2.3, 0.75, 0.3, 0.05, 0.5); boom(3, 0.42); boom(24, 0.4); boom(28, 0.26); boom(40, 0.44); boom(22, 0.3);
 [[9.85, 0], [12.85, 0], [15.35, 0], [17.85, -0.3], [33.85, 0]].forEach(([t, p]) => whoosh(t, 0.5, 0.24, 0.12, 0.45, p));
-blip(10.86, 300, 520, 0.08, 0.09); whoosh(11.48, 0.3, 0.3, 0.45, 0.1, 0.4); [[11.64, 0.13, 0.5], [11.92, 0.09, -0.2], [12.3, 0.06, 0]].forEach(([t, v, p]) => blip(t, 190, 95, 0.12, v * 1.8, p));
+blip(10.86, 300, 520, 0.08, 0.09); whoosh(11.48, 0.3, 0.3, 0.45, 0.1, 0.4); [[11.7, 0.13, 0.4], [11.88, 0.08, 0.6], [12.1, 0.09, 0.4]].forEach(([t, v, p]) => blip(t, 190, 95, 0.12, v * 1.8, p));
 [13.54, 15.04].forEach((t, k) => { for (let g = 0; g < 4; g++) blip(t + 0.04 + g * 0.07, 260 + g * 55 + k * 50, 480 + g * 80 + k * 50, 0.055, 0.055, -0.4); });
 { let was = 0; add(fx, 16.5, 0.8, 0.11, 0, 0.3, (s) => { const n = noise(), h = n - was; was = n; return h * Math.min(1, s * 14) * Math.exp(-s * 5); }); }
 whoosh(18.5, 0.85, 0.32, 0.06, 0.5, -0.3); [24, 24.5, 25, 25.5, 26, 26.5, 27, 27.5].forEach((t, i) => whoosh(t - 0.09, 0.22, 0.2, 0.2, 0.5, i % 2 ? 0.5 : -0.5)); [30, 31, 32, 33].forEach((t, k) => whoosh(t - 0.12, 0.6, 0.26, 0.12, 0.5, k % 2 ? 0.4 : -0.4)); whoosh(37.6, 0.5, 0.3, 0.5, 0.08);
+// A flick for each card as it's dealt.
+for (let i = 0; i < 21; i++) whoosh(28.42 + i * 0.052, 0.09, 0.16, 0.55, 0.25, 0.5 - (i % 3) * 0.5);
 
 /** Multiplies in the frequency domain: every sound, ringing in the hall. */
 function fft(re, im, back) {
