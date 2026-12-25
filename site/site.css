@@ -6,7 +6,7 @@ html { scroll-behavior: smooth; background: var(--paper); }
 /* Gesture Handler goes back to blocking touch scrolling whenever a gesture's settings change. */
 .page [style*='touch-action: none'] { touch-action: pan-y !important; }
 .page h1, .page h2, .page h3, .page p, .page ul, .page pre, .page fieldset { margin: 0; padding: 0; }
-.page h1 { font-size: clamp(44px, min(6.4vw, 11dvh), 104px); font-weight: 500; line-height: 0.98; letter-spacing: -0.05em; text-wrap: balance; }
+.page h1 { font-size: clamp(44px, min(6.4vw, 11svh), 104px); font-weight: 500; line-height: 0.98; letter-spacing: -0.05em; text-wrap: balance; }
 .page h2 { font-size: clamp(38px, 5vw, 76px); font-weight: 500; line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance; }
 .page h3 { font-size: 17px; font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; }
 .lede { font-size: 19px; line-height: 1.5; color: var(--quiet); max-width: 54ch; text-wrap: pretty; letter-spacing: -0.008em; }
@@ -54,7 +54,8 @@ html { scroll-padding-top: 40px; }
 .seg span { display: block; padding: 7px 14px; border-radius: 19px; font-size: 15px; line-height: 24px; transition: background-color 200ms; }
 .seg :checked + span { background: color-mix(in srgb, var(--ink) 16%, var(--panel)); }
 
-.hero { position: relative; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; min-height: calc(100dvh - 72px); padding: clamp(12px, 3.4vh, 44px) 0 26px; overflow-x: clip; }
+/* svh, not dvh: a phone's address bar slides away as you scroll, and dvh would resize the page under your thumb. */
+.hero { position: relative; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; min-height: calc(100svh - 72px); padding: clamp(12px, 3.4vh, 44px) 0 26px; overflow-x: clip; }
 .light { position: absolute; inset: -72px 0 -160px; background: var(--tint); opacity: 0.3; mask-image: radial-gradient(50% 38% at 50% 58%, #000, rgb(0 0 0 / 0.55) 32%, rgb(0 0 0 / 0.15) 68%, transparent); transition: background-color 1100ms ease-out; pointer-events: none; }
 .hero > :not(.light) { position: relative; }
 .pitch { display: grid; justify-items: center; gap: clamp(14px, 2.2vh, 22px); padding-inline: 20px; text-align: center; }
@@ -75,7 +76,7 @@ html { scroll-padding-top: 40px; }
 .card:active::after { opacity: 0; }
 
 .story { position: relative; height: 420vh; }
-.scene { position: sticky; top: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-rows: auto auto; align-content: center; gap: 56px 72px; width: min(100% - 64px, 1280px); min-height: 100dvh; margin-inline: auto; padding: 32px 0; }
+.scene { position: sticky; top: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-rows: auto auto; align-content: center; gap: 56px 72px; width: min(100% - 64px, 1280px); min-height: 100svh; margin-inline: auto; padding: 32px 0; }
 .scene h2 { grid-column: 1 / -1; }
 .scene h2 span { display: block; }
 .plot { list-style: none; margin: 0; padding: 0; align-self: center; font-size: clamp(30px, 3.5vw, 52px); font-weight: 500; line-height: 1.32; letter-spacing: -0.04em; }
@@ -170,18 +171,24 @@ html { scroll-padding-top: 40px; }
   .nav { height: 64px; }
   .nav nav a:not(.tip) { display: none; }
   .page .tip { height: 40px; padding: 0 14px 0 6px; font-size: 15px; }
-  .hero { min-height: calc(100dvh - 64px); }
+  .hero { min-height: calc(100svh - 64px); }
   .hero .words { justify-self: stretch; flex-wrap: nowrap; gap: 0 22px; padding-inline: 20px; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 82%, transparent); }
   .hero .words label { flex: none; }
   .ring { padding-bottom: 60px; }
+  /* Only the neighbours show on a phone, so the rest cost nothing. Each waits for its turn to end before it hides. */
+  .open .slot:is([style*='--far: 2;'], [style*='--far: 3;']) { visibility: hidden; transition: transform 1100ms cubic-bezier(0.22, 1, 0.3, 1), opacity 700ms ease-out, visibility 0s 1100ms; }
   .scene { width: calc(100% - 40px); grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  /* Shadows this soft can freeze a phone while they're painted. A gradient gives the same glow for almost nothing. */
+  .show .card, .outside video, .counter { box-shadow: none; }
+  .show { background: radial-gradient(50% 34% at 50% 62%, color-mix(in srgb, var(--tint) 44%, transparent), transparent); }
   .plot { display: grid; font-size: 34px; }
   .plot li { grid-area: 1 / 1; opacity: 0; color: var(--ink); transform: translateY(12px); transition: opacity 320ms, transform 420ms cubic-bezier(0.22, 1, 0.3, 1); }
   .plot .now { opacity: 1; transform: none; }
   .gallery { padding: 96px 0 72px; }
   .hall { margin-top: 40px; }
   .hang .item:nth-child(n) { grid-column: span 12; }
-  .dock { gap: 8px; padding: 6px 10px; bottom: 14px; }
+  /* Blurring what scrolls underneath is the most expensive thing a phone can be asked to do. */
+  .dock { gap: 8px; padding: 6px 10px; bottom: 14px; background: var(--panel); backdrop-filter: none; }
   .light { mask-image: radial-gradient(110% 44% at 50% 56%, #000, rgb(0 0 0 / 0.62) 30%, rgb(0 0 0 / 0.2) 65%, transparent); }
   .dots label { padding: 11px 2.5px; }
   .dots i, .mix input { width: 22px; height: 22px; }
@@ -216,9 +223,9 @@ html { scroll-padding-top: 40px; }
   @keyframes lit { from { opacity: 0; } }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
   @keyframes blink { 0%, 3%, 100% { transform: scaleY(1); } 1.5% { transform: scaleY(0.1); } }
-  @supports (animation-timeline: view()) {
+  @supports (animation-timeline: view()) { @media (hover: hover) and (pointer: fine) {
     .item { animation: hang linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
     @keyframes hang { from { opacity: 0.2; transform: translateY(56px); } }
-  }
+  } }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .page, .page *, .page *::after { transition: none !important; } }

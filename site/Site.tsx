@@ -66,18 +66,30 @@ function Mark() {
   );
 }
 
-/** Once a character has been picked up, a thumb moves it instead of the page. */
+/**
+ * Once a character has been picked up, a thumb moves it instead of the page.
+ * Only characters listen. A listener on the whole page would make every scroll wait for JavaScript.
+ */
 function useCarefulTouch() {
   useEffect(() => {
     let since = 0, mine = false;
-    const start = (e: TouchEvent) => { since = e.timeStamp; mine = e.target instanceof Element && !!e.target.closest('[data-testid="tracklings-character"]'); };
+    const start = (e: TouchEvent) => { since = e.timeStamp; mine = true; };
     const move = (e: TouchEvent) => {
       if (!mine) return;
       if (e.timeStamp - since > 140 && e.cancelable) e.preventDefault(); else mine = false;
     };
-    document.addEventListener('touchstart', start, { passive: true });
-    document.addEventListener('touchmove', move, { passive: false });
-    return () => { document.removeEventListener('touchstart', start); document.removeEventListener('touchmove', move); };
+    const stop = new AbortController();
+    const listen = (within: Element) => {
+      for (const el of within.querySelectorAll<HTMLElement>('[data-testid="tracklings-character"]')) {
+        el.addEventListener('touchstart', start, { passive: true, signal: stop.signal });
+        el.addEventListener('touchmove', move, { passive: false, signal: stop.signal });
+      }
+    };
+    // Cards are built as you scroll. Adding the same listener twice does nothing.
+    const built = new MutationObserver((all) => { for (const m of all) if (m.addedNodes.length && m.target instanceof Element) listen(m.target); });
+    listen(document.body);
+    built.observe(document.body, { childList: true, subtree: true });
+    return () => { built.disconnect(); stop.abort(); };
   }, []);
 }
 

@@ -10,6 +10,17 @@ import { COFFEE_URL } from './name';
 
 export type Paint = { color: string | null; radius: number; night: boolean };
 
+/** Cards waiting to be built. One at a time with a breath between them, newest first, because that's the one closest to view. */
+const waiting: (() => void)[] = [];
+let building = false;
+function buildNext() {
+  const build = waiting.pop();
+  building = !!build;
+  if (!build) return;
+  build();
+  setTimeout(buildNext, 24);
+}
+
 /** Builds a card shortly before it scrolls in, and lets it sleep while it's out of view. */
 export function useInView(ref: RefObject<HTMLElement | null>): { built: boolean; visible: SharedValue<number> } {
   const visible = useSharedValue(0);
@@ -17,7 +28,7 @@ export function useInView(ref: RefObject<HTMLElement | null>): { built: boolean;
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const near = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { setBuilt(true); near.disconnect(); } }, { rootMargin: '500px' });
+    const near = new IntersectionObserver(([e]) => { if (!e?.isIntersecting) return; near.disconnect(); waiting.push(() => setBuilt(true)); if (!building) buildNext(); }, { rootMargin: '1200px' });
     const seen = new IntersectionObserver(([e]) => visible.set(e?.isIntersecting ? 1 : 0));
     near.observe(el); seen.observe(el);
     return () => { near.disconnect(); seen.disconnect(); };
