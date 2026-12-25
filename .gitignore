@@ -46,3 +46,4 @@ yarn-error.*
 # rendered by npm run film
 /film/*.mp4
 /film/*.wav
+/film/orchestra/

@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href=".github/media/film.mp4"><img src=".github/media/film.webp" width="860" alt="A bowl of noodles falls on a progress bar and snaps it. Then the cards play: a ball is thrown, a flame is pinched out, and a wall of 21 cards changes colour."></a>
+<a href=".github/media/film.mp4"><img src=".github/media/film.webp" width="860" alt="A bowl of noodles falls on a progress bar and snaps it. The screen fills with colour, a ball is thrown, characters flash past one a beat, and a wall of 21 cards changes colour."></a>
 
 # Tracklings
 
@@ -248,4 +248,5 @@ Bug reports and new characters are welcome. See [CONTRIBUTING.md](CONTRIBUTING.m
 - [Reanimated](https://github.com/software-mansion/react-native-reanimated) and [Gesture Handler](https://github.com/software-mansion/react-native-gesture-handler) for the motion
 - [Voltra](https://github.com/callstackincubator/voltra) for the native notification and widget
 - [emilkowalski/skills](https://github.com/emilkowalski/skills) for motion rules and easing curves
+- [Versilian Studios](https://github.com/sgossner/VCSL) for the public domain orchestra in the film. The music was written for it
 - Gabarito and Host Grotesk, SIL Open Font License
