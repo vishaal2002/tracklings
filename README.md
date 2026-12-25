@@ -9,6 +9,7 @@
 Food orders, rides, flights, parking, workouts, water. Pass the state, and the scene plays itself.
 
 [![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFCB2E?style=for-the-badge&logo=buymeacoffee&logoColor=2B1B05)](https://buymeacoffee.com/vishaalkarthik)
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-17181C?style=for-the-badge&logo=githubsponsors&logoColor=EA4AAA)](https://github.com/sponsors/vishaal2002)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-17181C?style=for-the-badge)](LICENSE)
 [![Expo SDK 58](https://img.shields.io/badge/Expo_SDK-58-17181C?style=for-the-badge&logo=expo&logoColor=white)](#get-started)
 
@@ -234,7 +235,7 @@ Tracklings is free for any app, including paid ones. If it saves you an afternoo
 
 <a href="https://buymeacoffee.com/vishaalkarthik"><img src=".github/media/coffee.webp" width="420" alt="Buy me a coffee"></a>
 
-A star helps too. So does showing me what you built.
+Using it at work? [Sponsor it monthly on GitHub](https://github.com/sponsors/vishaal2002). A star helps too, and so does showing me what you built.
 
 ## Contributing
 

@@ -6,7 +6,7 @@ import { fieldFor, type Field } from '../src/core/palette';
 import type { KitId, Look, Mood } from '../src/core/types';
 import { KITS } from '../app/samples';
 import { useInView } from './cards';
-import { COFFEE_URL, REPO_URL } from './name';
+import { COFFEE_URL, REPO_URL, SPONSOR_URL } from './name';
 
 /** The 22nd character: a cup, drawn on the same 100 x 100 grid as the rest. */
 const CUP: Art = {
@@ -53,6 +53,7 @@ export function Coffee({ look }: { look: Look }) {
           <p>If a kit saves you an afternoon, buy me a coffee.</p>
           <div className="keys">
             <CoffeeButton className="key big" onNear={setNear} />
+            <a className="plain" href={SPONSOR_URL} target="_blank" rel="noopener">Sponsor monthly</a>
             <a className="plain" href={REPO_URL} target="_blank" rel="noopener">Star it on GitHub</a>
           </div>
         </div>
