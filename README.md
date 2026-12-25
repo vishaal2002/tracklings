@@ -34,7 +34,8 @@ A Trackling carries your order down the street, worries when it's late, and jump
 **1. Add what the cards draw with.** These versions are picked for your Expo SDK:
 
 ```sh
-npx expo install react-native-gesture-handler react-native-reanimated react-native-worklets react-native-svg expo-haptics
+npx expo install react-native-gesture-handler react-native-reanimated \
+  react-native-worklets react-native-svg expo-haptics
 ```
 
 **2. Copy the kits into your app:**
@@ -102,7 +103,7 @@ Built and tested with Expo SDK 58, React Native 0.88 and the New Architecture.
   </tr>
 </table>
 
-Every prop is typed. See [`src/core/types.ts`](src/core/types.ts), or press "Copy code" in the demo.
+Every prop is typed. See [`src/core/types.ts`](src/core/types.ts), or run the site with `npm run web` and press "Copy code" under any card.
 
 ## Bad news is designed too
 
