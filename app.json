@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "Tracklings",
+    "slug": "tracklings",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFCB2E",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": true,
+      "package": "com.vishaalkarthik.tracklings"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "tracklings",
+    "plugins": [
+      "expo-font",
+      [
+        "expo-notifications",
+        {}
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 37,
+            "targetSdkVersion": 36
+          }
+        }
+      ],
+      [
+        "@use-voltra/android-client",
+        {
+          "enableNotifications": true,
+          "widgets": [
+            {
+              "id": "tracklings_widget",
+              "entry": "./widgets/tracklings-widget.tsx",
+              "displayName": "Tracklings",
+              "description": "Whatever you’re tracking right now",
+              "targetCellWidth": 3,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "initialStatePath": "./widgets/tracklings-widget.tsx"
+            }
+          ]
+        }
+      ]
+    ]
+  }
+}
